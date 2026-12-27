@@ -1,7 +1,7 @@
 use bevy::prelude::*;
 
 #[derive(Component, Clone)]
-struct ItemShape(Vec<IVec2>); // normalized: min x = 0, min y = 0
+pub struct ItemShape(Vec<IVec2>); // normalized: min x = 0, min y = 0
 
 impl ItemShape {
     fn rotated_cw(&self) -> Self {
@@ -12,7 +12,7 @@ impl ItemShape {
 }
 
 #[derive(Component)]
-struct Inventory {
+pub struct Inventory {
     size: UVec2,
     cells: Vec<Option<Entity>>,
 }
@@ -53,9 +53,9 @@ impl Inventory {
 const TILE: f32 = 40.;
 
 #[derive(Component)]
-struct GridPos(IVec2);
+pub struct GridPos(IVec2);
 
-fn spawn_inventory(mut commands: Commands) {
+pub fn spawn_inventory(mut commands: Commands) {
     let size = UVec2::new(10, 10);
     commands.spawn((
         Node {
@@ -63,7 +63,7 @@ fn spawn_inventory(mut commands: Commands) {
             height: px(size.y as f32 * TILE),
             align_self: AlignSelf::Center,
             justify_self: JustifySelf::Center,
-            ..Default.default()
+            ..Default::default()
         },
         Inventory {
             size,
