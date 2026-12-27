@@ -5,8 +5,9 @@ mod inventory;
 fn main() {
     App::new()
         .add_plugins(DefaultPlugins)
-        .add_plugins(HelloPlugin)
-        .add_systems(Startup, setup)
+        // .add_plugins(HelloPlugin)
+        // .add_systems(Startup, setup)
+        .add_systems(Startup, setup_inventory)
         .run();
 }
 
@@ -55,6 +56,11 @@ impl Plugin for HelloPlugin {
 const COLUMNS: i16 = 10;
 const ROWS: i16 = 10;
 const TILE_SIZE: f32 = 40.;
+
+fn setup_inventory(mut commands: Commands) {
+    commands.spawn(Camera2d);
+    inventory::spawn_inventory(commands);
+}
 
 fn setup(mut commands: Commands) {
     commands.spawn(Camera2d);
